@@ -1,0 +1,775 @@
+method,sequence,frame,split,target,error,marker
+A,01,0,test,0,Fazla aday,21
+A,01,0,test,0,Kaçırma,-34
+A,01,0,test,0,Parçalanma,-32
+B,01,0,test,0,Fazla aday,18
+B,01,0,test,0,Birleşme,20
+A,01,1,test,0,Fazla aday,19
+A,01,1,test,0,Kaçırma,-30
+A,01,1,test,0,Parçalanma,-34
+B,01,1,test,0,Fazla aday,19
+B,01,1,test,0,Birleşme,21
+A,01,2,test,0,Fazla aday,1
+A,01,2,test,0,Kaçırma,-30
+A,01,2,test,0,Parçalanma,-34
+B,01,2,test,0,Fazla aday,8
+B,01,2,test,0,Birleşme,21
+A,01,3,test,0,Fazla aday,19
+A,01,3,test,0,Kaçırma,-30
+A,01,3,test,0,Parçalanma,-34
+B,01,3,test,0,Fazla aday,8
+B,01,3,test,0,Birleşme,21
+A,01,4,test,0,Fazla aday,1
+A,01,4,test,0,Kaçırma,-30
+A,01,4,test,0,Parçalanma,-31
+B,01,4,test,0,Fazla aday,9
+B,01,4,test,0,Birleşme,21
+A,01,5,test,0,Fazla aday,21
+A,01,5,test,0,Kaçırma,-34
+A,01,5,test,0,Parçalanma,-31
+B,01,5,test,0,Fazla aday,10
+B,01,5,test,0,Birleşme,22
+A,01,6,test,0,Fazla aday,21
+A,01,6,test,0,Kaçırma,-34
+A,01,6,test,0,Parçalanma,-31
+B,01,6,test,0,Fazla aday,8
+B,01,6,test,0,Birleşme,21
+A,01,7,test,0,Fazla aday,23
+A,01,7,test,0,Kaçırma,-30
+A,01,7,test,0,Parçalanma,-31
+B,01,7,test,0,Fazla aday,10
+B,01,7,test,0,Birleşme,22
+A,01,8,test,0,Fazla aday,25
+A,01,8,test,0,Kaçırma,-30
+A,01,8,test,0,Parçalanma,-31
+B,01,8,test,0,Fazla aday,21
+B,01,8,test,0,Birleşme,23
+A,01,9,test,0,Fazla aday,23
+A,01,9,test,0,Kaçırma,-34
+A,01,9,test,0,Parçalanma,-31
+B,01,9,test,0,Fazla aday,8
+B,01,9,test,0,Birleşme,23
+B,01,9,test,0,Parçalanma,-16
+A,01,10,test,0,Fazla aday,4
+A,01,10,test,0,Kaçırma,-30
+A,01,10,test,0,Parçalanma,-34
+B,01,10,test,0,Fazla aday,8
+B,01,10,test,0,Birleşme,21
+A,01,11,test,0,Fazla aday,20
+A,01,11,test,0,Kaçırma,-30
+A,01,11,test,0,Parçalanma,-31
+B,01,11,test,0,Fazla aday,8
+B,01,11,test,0,Birleşme,21
+A,01,12,test,0,Fazla aday,21
+A,01,12,test,0,Kaçırma,-30
+A,01,12,test,0,Parçalanma,-34
+B,01,12,test,0,Fazla aday,8
+B,01,12,test,0,Birleşme,21
+A,01,13,test,0,Fazla aday,23
+A,01,13,test,0,Kaçırma,-30
+A,01,13,test,0,Parçalanma,-31
+B,01,13,test,0,Fazla aday,8
+B,01,13,test,0,Birleşme,21
+A,01,14,test,0,Fazla aday,21
+A,01,14,test,0,Kaçırma,-30
+A,01,14,test,0,Parçalanma,-34
+B,01,14,test,0,Fazla aday,20
+B,01,14,test,0,Birleşme,22
+A,01,15,test,0,Fazla aday,23
+A,01,15,test,0,Kaçırma,-30
+A,01,15,test,0,Parçalanma,-31
+B,01,15,test,0,Fazla aday,20
+B,01,15,test,0,Birleşme,22
+A,01,16,test,0,Fazla aday,17
+A,01,16,test,0,Kaçırma,-30
+B,01,16,test,0,Fazla aday,8
+B,01,16,test,0,Birleşme,21
+A,01,22,val,0,Fazla aday,4
+A,01,22,val,0,Kaçırma,-30
+A,01,22,val,0,Parçalanma,-34
+B,01,22,val,0,Fazla aday,8
+B,01,22,val,0,Birleşme,22
+A,01,23,val,0,Fazla aday,17
+A,01,23,val,0,Kaçırma,-30
+A,01,23,val,0,Parçalanma,-34
+B,01,23,val,0,Fazla aday,8
+B,01,23,val,0,Birleşme,22
+A,01,24,val,0,Fazla aday,3
+A,01,24,val,0,Kaçırma,-30
+A,01,24,val,0,Parçalanma,-32
+B,01,24,val,0,Fazla aday,8
+B,01,24,val,0,Birleşme,22
+A,01,25,val,0,Fazla aday,23
+A,01,25,val,0,Kaçırma,-30
+A,01,25,val,0,Parçalanma,-31
+B,01,25,val,0,Fazla aday,6
+B,01,25,val,0,Birleşme,21
+A,01,26,val,0,Fazla aday,3
+A,01,26,val,0,Kaçırma,-30
+A,01,26,val,0,Parçalanma,-34
+B,01,26,val,0,Fazla aday,6
+B,01,26,val,0,Birleşme,21
+A,01,27,val,0,Fazla aday,23
+A,01,27,val,0,Kaçırma,-30
+A,01,27,val,0,Parçalanma,-34
+B,01,27,val,0,Fazla aday,7
+B,01,27,val,0,Birleşme,21
+A,01,28,val,0,Fazla aday,22
+A,01,28,val,0,Kaçırma,-30
+A,01,28,val,0,Parçalanma,-34
+B,01,28,val,0,Fazla aday,7
+B,01,28,val,0,Birleşme,20
+A,01,29,val,0,Fazla aday,1
+A,01,29,val,0,Kaçırma,-30
+A,01,29,val,0,Parçalanma,-34
+B,01,29,val,0,Fazla aday,8
+B,01,29,val,0,Birleşme,22
+A,01,30,val,0,Fazla aday,24
+A,01,30,val,0,Kaçırma,-30
+A,01,30,val,0,Parçalanma,-34
+B,01,30,val,0,Fazla aday,7
+B,01,30,val,0,Birleşme,21
+A,01,31,val,0,Kaçırma,-30
+A,01,31,val,0,Parçalanma,-34
+B,01,31,val,0,Fazla aday,7
+B,01,31,val,0,Birleşme,21
+A,01,32,val,0,Fazla aday,27
+A,01,32,val,0,Kaçırma,-30
+A,01,32,val,0,Parçalanma,-34
+B,01,32,val,0,Fazla aday,7
+B,01,32,val,0,Birleşme,21
+A,01,33,val,0,Fazla aday,27
+A,01,33,val,0,Kaçırma,-30
+A,01,33,val,0,Parçalanma,-34
+B,01,33,val,0,Fazla aday,7
+B,01,33,val,0,Birleşme,21
+A,01,34,val,0,Fazla aday,21
+A,01,34,val,0,Kaçırma,-30
+B,01,34,val,0,Birleşme,20
+A,01,35,val,0,Fazla aday,22
+A,01,35,val,0,Kaçırma,-30
+A,01,35,val,0,Parçalanma,-34
+B,01,35,val,0,Fazla aday,7
+B,01,35,val,0,Birleşme,21
+A,01,36,val,0,Fazla aday,20
+A,01,36,val,0,Kaçırma,-30
+A,01,36,val,0,Parçalanma,-34
+B,01,36,val,0,Fazla aday,7
+B,01,36,val,0,Birleşme,21
+A,01,37,val,0,Fazla aday,22
+A,01,37,val,0,Kaçırma,-30
+A,01,37,val,0,Parçalanma,-34
+B,01,37,val,0,Fazla aday,19
+B,01,37,val,0,Birleşme,21
+A,01,43,train,0,Fazla aday,30
+A,01,43,train,0,Kaçırma,-30
+A,01,43,train,0,Parçalanma,-34
+B,01,43,train,0,Fazla aday,19
+B,01,43,train,0,Birleşme,21
+A,01,44,train,0,Fazla aday,24
+A,01,44,train,0,Kaçırma,-30
+A,01,44,train,0,Parçalanma,-32
+B,01,44,train,0,Fazla aday,19
+B,01,44,train,0,Birleşme,20
+A,01,45,train,0,Kaçırma,-30
+A,01,45,train,0,Parçalanma,-34
+B,01,45,train,0,Birleşme,19
+A,01,46,train,0,Fazla aday,20
+A,01,46,train,0,Kaçırma,-30
+A,01,46,train,0,Parçalanma,-34
+B,01,46,train,0,Birleşme,19
+B,01,46,train,0,Fazla aday,23
+A,01,47,train,0,Fazla aday,23
+A,01,47,train,0,Kaçırma,-30
+A,01,47,train,0,Parçalanma,-31
+B,01,47,train,0,Fazla aday,7
+B,01,47,train,0,Birleşme,20
+B,01,47,train,0,Kaçırma,-14
+A,01,48,train,0,Fazla aday,28
+A,01,48,train,0,Kaçırma,-30
+A,01,48,train,0,Parçalanma,-34
+B,01,48,train,0,Fazla aday,19
+B,01,48,train,0,Birleşme,20
+B,01,48,train,0,Kaçırma,-14
+A,01,49,train,0,Fazla aday,25
+A,01,49,train,0,Kaçırma,-30
+A,01,49,train,0,Parçalanma,-32
+B,01,49,train,0,Birleşme,20
+B,01,49,train,0,Kaçırma,-14
+A,01,50,train,0,Fazla aday,24
+A,01,50,train,0,Kaçırma,-30
+A,01,50,train,0,Parçalanma,-31
+B,01,50,train,0,Birleşme,20
+A,01,51,train,0,Kaçırma,-30
+A,01,51,train,0,Parçalanma,-32
+B,01,51,train,0,Kaçırma,-9
+A,01,52,train,0,Kaçırma,-30
+A,01,52,train,0,Parçalanma,-34
+A,01,53,train,0,Fazla aday,21
+A,01,53,train,0,Kaçırma,-30
+A,01,53,train,0,Parçalanma,-34
+B,01,53,train,0,Fazla aday,19
+A,01,54,train,0,Fazla aday,22
+A,01,54,train,0,Kaçırma,-30
+A,01,54,train,0,Parçalanma,-32
+B,01,54,train,0,Fazla aday,19
+A,01,55,train,0,Fazla aday,19
+A,01,55,train,0,Kaçırma,-30
+A,01,55,train,0,Parçalanma,-31
+B,01,55,train,0,Fazla aday,19
+A,01,56,train,0,Fazla aday,23
+A,01,56,train,0,Kaçırma,-30
+A,01,56,train,0,Parçalanma,-31
+A,01,57,train,0,Kaçırma,-30
+A,01,57,train,0,Parçalanma,-34
+A,01,58,train,0,Fazla aday,24
+A,01,58,train,0,Kaçırma,-30
+A,01,58,train,0,Parçalanma,-32
+A,01,59,train,0,Fazla aday,19
+A,01,59,train,0,Kaçırma,-30
+A,01,59,train,0,Parçalanma,-32
+A,01,60,train,0,Fazla aday,18
+A,01,60,train,0,Kaçırma,-30
+A,01,60,train,0,Parçalanma,-34
+B,01,60,train,0,Fazla aday,19
+A,01,61,train,0,Fazla aday,21
+A,01,61,train,0,Kaçırma,-30
+A,01,61,train,0,Parçalanma,-31
+B,01,61,train,0,Fazla aday,19
+A,01,62,train,0,Fazla aday,25
+A,01,62,train,0,Kaçırma,-30
+A,01,62,train,0,Parçalanma,-32
+B,01,62,train,0,Fazla aday,19
+A,01,63,train,0,Fazla aday,24
+A,01,63,train,0,Kaçırma,-30
+A,01,63,train,0,Parçalanma,-31
+B,01,63,train,0,Fazla aday,19
+A,01,64,train,0,Fazla aday,18
+A,01,64,train,0,Kaçırma,-30
+A,01,64,train,0,Parçalanma,-32
+B,01,64,train,0,Fazla aday,19
+A,01,65,train,0,Fazla aday,18
+A,01,65,train,0,Kaçırma,-30
+A,01,65,train,0,Parçalanma,-31
+B,01,65,train,0,Fazla aday,19
+A,01,66,train,0,Kaçırma,-30
+A,01,66,train,0,Parçalanma,-31
+A,01,67,train,0,Fazla aday,19
+A,01,67,train,0,Kaçırma,-30
+A,01,67,train,0,Parçalanma,-32
+B,01,67,train,0,Fazla aday,19
+A,01,68,train,0,Fazla aday,19
+A,01,68,train,0,Kaçırma,-30
+A,01,68,train,0,Parçalanma,-32
+B,01,68,train,0,Fazla aday,19
+A,01,69,train,0,Fazla aday,1
+A,01,69,train,0,Kaçırma,-30
+A,01,69,train,0,Parçalanma,-32
+B,01,69,train,0,Fazla aday,1
+A,01,70,train,0,Fazla aday,22
+A,01,70,train,0,Kaçırma,-30
+A,01,70,train,0,Parçalanma,-32
+B,01,70,train,0,Fazla aday,20
+A,01,71,train,0,Fazla aday,22
+A,01,71,train,0,Kaçırma,-30
+A,01,71,train,0,Parçalanma,-32
+B,01,71,train,0,Fazla aday,20
+A,01,72,train,0,Fazla aday,23
+A,01,72,train,0,Kaçırma,-30
+A,01,72,train,0,Parçalanma,-32
+B,01,72,train,0,Fazla aday,20
+A,01,73,train,0,Fazla aday,19
+A,01,73,train,0,Kaçırma,-30
+A,01,73,train,0,Parçalanma,-32
+B,01,73,train,0,Fazla aday,20
+A,01,74,train,0,Fazla aday,18
+A,01,74,train,0,Kaçırma,-30
+A,01,74,train,0,Parçalanma,-32
+B,01,74,train,0,Fazla aday,19
+A,01,75,train,0,Fazla aday,19
+A,01,75,train,0,Kaçırma,-30
+A,01,75,train,0,Parçalanma,-32
+B,01,75,train,0,Fazla aday,19
+A,01,76,train,0,Fazla aday,20
+A,01,76,train,0,Kaçırma,-30
+A,01,76,train,0,Parçalanma,-32
+B,01,76,train,0,Fazla aday,19
+A,01,77,train,0,Fazla aday,25
+A,01,77,train,0,Kaçırma,-30
+A,01,77,train,0,Parçalanma,-32
+B,01,77,train,0,Fazla aday,20
+A,01,78,train,0,Fazla aday,5
+A,01,78,train,0,Kaçırma,-30
+A,01,78,train,0,Parçalanma,-31
+B,01,78,train,0,Fazla aday,20
+A,01,79,train,0,Fazla aday,21
+A,01,79,train,0,Kaçırma,-30
+A,01,79,train,0,Parçalanma,-32
+B,01,79,train,0,Fazla aday,20
+A,01,80,train,0,Fazla aday,21
+A,01,80,train,0,Kaçırma,-30
+A,01,80,train,0,Parçalanma,-32
+B,01,80,train,0,Fazla aday,20
+A,01,81,train,0,Fazla aday,18
+A,01,81,train,0,Kaçırma,-30
+A,01,81,train,0,Parçalanma,-32
+B,01,81,train,0,Fazla aday,19
+A,01,82,train,0,Fazla aday,19
+A,01,82,train,0,Kaçırma,-30
+A,01,82,train,0,Parçalanma,-32
+B,01,82,train,0,Fazla aday,19
+A,01,83,train,0,Fazla aday,19
+A,01,83,train,0,Kaçırma,-30
+A,01,83,train,0,Parçalanma,-32
+B,01,83,train,0,Fazla aday,19
+A,01,84,train,0,Fazla aday,21
+A,01,84,train,0,Kaçırma,-30
+A,01,84,train,0,Parçalanma,-32
+B,01,84,train,0,Fazla aday,19
+A,01,85,train,0,Fazla aday,21
+A,01,85,train,0,Kaçırma,-30
+A,01,85,train,0,Parçalanma,-35
+B,01,85,train,0,Fazla aday,21
+B,01,85,train,0,Parçalanma,-35
+A,01,86,train,0,Fazla aday,24
+A,01,86,train,0,Kaçırma,-30
+A,01,86,train,0,Parçalanma,-32
+B,01,86,train,0,Fazla aday,5
+A,01,87,train,0,Fazla aday,14
+A,01,87,train,0,Kaçırma,-30
+A,01,87,train,0,Parçalanma,-32
+B,01,87,train,0,Fazla aday,22
+A,01,88,train,0,Fazla aday,4
+A,01,88,train,0,Kaçırma,-30
+A,01,88,train,0,Parçalanma,-32
+B,01,88,train,0,Fazla aday,5
+B,01,88,train,0,Parçalanma,-35
+A,01,89,train,0,Fazla aday,5
+A,01,89,train,0,Kaçırma,-30
+A,01,89,train,0,Parçalanma,-32
+B,01,89,train,0,Fazla aday,5
+B,01,89,train,0,Parçalanma,-35
+A,01,90,train,0,Fazla aday,5
+A,01,90,train,0,Kaçırma,-35
+A,01,90,train,0,Parçalanma,-32
+B,01,90,train,0,Fazla aday,5
+B,01,90,train,0,Kaçırma,-35
+A,01,91,train,0,Fazla aday,16
+A,01,91,train,0,Kaçırma,-30
+A,01,91,train,0,Parçalanma,-32
+B,01,91,train,0,Fazla aday,18
+A,02,0,test,1,Fazla aday,8
+A,02,0,test,1,Parçalanma,-13
+A,02,0,test,1,Kaçırma,-58
+B,02,0,test,1,Fazla aday,6
+B,02,0,test,1,Kaçırma,-55
+A,02,1,test,1,Fazla aday,13
+A,02,1,test,1,Parçalanma,-13
+A,02,1,test,1,Kaçırma,-58
+B,02,1,test,1,Fazla aday,6
+B,02,1,test,1,Kaçırma,-55
+A,02,2,test,1,Fazla aday,10
+A,02,2,test,1,Parçalanma,-13
+A,02,2,test,1,Kaçırma,-58
+B,02,2,test,1,Fazla aday,8
+B,02,2,test,1,Birleşme,6
+B,02,2,test,1,Kaçırma,-55
+A,02,3,test,1,Fazla aday,33
+A,02,3,test,1,Parçalanma,-13
+A,02,3,test,1,Kaçırma,-58
+B,02,3,test,1,Fazla aday,7
+B,02,3,test,1,Kaçırma,-55
+B,02,3,test,1,Parçalanma,-58
+A,02,4,test,1,Fazla aday,35
+A,02,4,test,1,Parçalanma,-13
+A,02,4,test,1,Kaçırma,-58
+B,02,4,test,1,Fazla aday,7
+B,02,4,test,1,Kaçırma,-55
+A,02,5,test,1,Fazla aday,32
+A,02,5,test,1,Parçalanma,-13
+A,02,5,test,1,Kaçırma,-58
+B,02,5,test,1,Fazla aday,7
+B,02,5,test,1,Kaçırma,-55
+A,02,6,test,1,Fazla aday,30
+A,02,6,test,1,Parçalanma,-13
+A,02,6,test,1,Kaçırma,-58
+B,02,6,test,1,Fazla aday,19
+B,02,6,test,1,Kaçırma,-55
+A,02,7,test,1,Fazla aday,35
+A,02,7,test,1,Parçalanma,-13
+A,02,7,test,1,Kaçırma,-58
+B,02,7,test,1,Fazla aday,10
+B,02,7,test,1,Parçalanma,-58
+A,02,8,test,1,Fazla aday,30
+A,02,8,test,1,Parçalanma,-13
+A,02,8,test,1,Kaçırma,-58
+B,02,8,test,1,Fazla aday,4
+B,02,8,test,1,Kaçırma,-55
+A,02,9,test,1,Fazla aday,25
+A,02,9,test,1,Parçalanma,-13
+A,02,9,test,1,Kaçırma,-58
+B,02,9,test,1,Fazla aday,5
+B,02,9,test,1,Kaçırma,-58
+A,02,10,test,1,Fazla aday,33
+A,02,10,test,1,Parçalanma,-13
+A,02,10,test,1,Kaçırma,-58
+B,02,10,test,1,Fazla aday,11
+B,02,10,test,1,Kaçırma,-55
+A,02,11,test,1,Fazla aday,26
+A,02,11,test,1,Parçalanma,-2
+A,02,11,test,1,Kaçırma,-58
+B,02,11,test,1,Fazla aday,9
+B,02,11,test,1,Kaçırma,-55
+B,02,11,test,1,Parçalanma,-58
+A,02,12,test,1,Fazla aday,17
+A,02,12,test,1,Parçalanma,-13
+A,02,12,test,1,Kaçırma,-58
+B,02,12,test,1,Fazla aday,11
+B,02,12,test,1,Kaçırma,-55
+B,02,12,test,1,Parçalanma,-58
+A,02,13,test,1,Fazla aday,26
+A,02,13,test,1,Parçalanma,-13
+A,02,13,test,1,Kaçırma,-58
+B,02,13,test,1,Fazla aday,16
+B,02,13,test,1,Kaçırma,-58
+A,02,14,test,1,Fazla aday,27
+A,02,14,test,1,Parçalanma,-13
+A,02,14,test,1,Kaçırma,-58
+B,02,14,test,1,Fazla aday,16
+B,02,14,test,1,Kaçırma,-58
+A,02,15,test,1,Fazla aday,26
+A,02,15,test,1,Parçalanma,-13
+A,02,15,test,1,Kaçırma,-58
+B,02,15,test,1,Fazla aday,16
+B,02,15,test,1,Kaçırma,-58
+A,02,16,test,1,Fazla aday,26
+A,02,16,test,1,Parçalanma,-13
+A,02,16,test,1,Kaçırma,-55
+B,02,16,test,1,Fazla aday,15
+A,02,22,val,1,Fazla aday,31
+A,02,22,val,1,Parçalanma,-13
+A,02,22,val,1,Kaçırma,-55
+B,02,22,val,1,Fazla aday,3
+B,02,22,val,1,Kaçırma,-55
+A,02,23,val,1,Fazla aday,29
+A,02,23,val,1,Parçalanma,-13
+A,02,23,val,1,Kaçırma,-55
+B,02,23,val,1,Fazla aday,14
+B,02,23,val,1,Parçalanma,-55
+A,02,24,val,1,Fazla aday,26
+A,02,24,val,1,Parçalanma,-13
+A,02,24,val,1,Kaçırma,-55
+B,02,24,val,1,Fazla aday,5
+B,02,24,val,1,Kaçırma,-55
+A,02,25,val,1,Fazla aday,30
+A,02,25,val,1,Parçalanma,-13
+A,02,25,val,1,Kaçırma,-62
+B,02,25,val,1,Fazla aday,11
+B,02,25,val,1,Kaçırma,-62
+A,02,26,val,1,Fazla aday,31
+A,02,26,val,1,Parçalanma,-13
+A,02,26,val,1,Kaçırma,-62
+B,02,26,val,1,Fazla aday,6
+B,02,26,val,1,Kaçırma,-62
+A,02,27,val,1,Fazla aday,12
+A,02,27,val,1,Kaçırma,-62
+A,02,27,val,1,Parçalanma,-13
+B,02,27,val,1,Fazla aday,8
+B,02,27,val,1,Kaçırma,-62
+A,02,28,val,1,Fazla aday,11
+A,02,28,val,1,Parçalanma,-13
+A,02,28,val,1,Kaçırma,-62
+B,02,28,val,1,Fazla aday,4
+B,02,28,val,1,Kaçırma,-62
+A,02,29,val,1,Fazla aday,10
+A,02,29,val,1,Parçalanma,-13
+A,02,29,val,1,Kaçırma,-62
+B,02,29,val,1,Fazla aday,7
+B,02,29,val,1,Kaçırma,-62
+A,02,30,val,1,Fazla aday,7
+A,02,30,val,1,Parçalanma,-13
+A,02,30,val,1,Kaçırma,-62
+B,02,30,val,1,Fazla aday,13
+B,02,30,val,1,Kaçırma,-62
+A,02,31,val,1,Fazla aday,13
+A,02,31,val,1,Parçalanma,-13
+A,02,31,val,1,Kaçırma,-62
+B,02,31,val,1,Fazla aday,9
+B,02,31,val,1,Parçalanma,-2
+B,02,31,val,1,Kaçırma,-55
+A,02,32,val,1,Fazla aday,14
+A,02,32,val,1,Parçalanma,-13
+A,02,32,val,1,Kaçırma,-62
+B,02,32,val,1,Fazla aday,4
+B,02,32,val,1,Kaçırma,-62
+A,02,33,val,1,Fazla aday,3
+A,02,33,val,1,Kaçırma,-62
+B,02,33,val,1,Fazla aday,7
+B,02,33,val,1,Kaçırma,-61
+A,02,34,val,1,Fazla aday,28
+A,02,34,val,1,Parçalanma,-13
+A,02,34,val,1,Kaçırma,-62
+B,02,34,val,1,Fazla aday,6
+B,02,34,val,1,Kaçırma,-62
+A,02,35,val,1,Fazla aday,31
+A,02,35,val,1,Parçalanma,-13
+A,02,35,val,1,Kaçırma,-62
+B,02,35,val,1,Fazla aday,12
+B,02,35,val,1,Kaçırma,-62
+A,02,36,val,1,Fazla aday,27
+A,02,36,val,1,Parçalanma,-13
+A,02,36,val,1,Kaçırma,-62
+B,02,36,val,1,Fazla aday,6
+B,02,36,val,1,Kaçırma,-63
+A,02,37,val,1,Fazla aday,28
+A,02,37,val,1,Kaçırma,-62
+B,02,37,val,1,Fazla aday,5
+B,02,37,val,1,Kaçırma,-61
+A,02,43,train,1,Fazla aday,7
+A,02,43,train,1,Parçalanma,-13
+A,02,43,train,1,Kaçırma,-62
+B,02,43,train,1,Kaçırma,-61
+A,02,44,train,1,Fazla aday,12
+A,02,44,train,1,Parçalanma,-13
+A,02,44,train,1,Kaçırma,-62
+B,02,44,train,1,Fazla aday,4
+B,02,44,train,1,Kaçırma,-61
+A,02,45,train,1,Fazla aday,10
+A,02,45,train,1,Kaçırma,-62
+B,02,45,train,1,Fazla aday,4
+B,02,45,train,1,Parçalanma,-55
+B,02,45,train,1,Kaçırma,-62
+A,02,46,train,1,Fazla aday,8
+A,02,46,train,1,Parçalanma,-13
+A,02,46,train,1,Kaçırma,-62
+B,02,46,train,1,Kaçırma,-62
+B,02,46,train,1,Parçalanma,-55
+A,02,47,train,1,Fazla aday,10
+A,02,47,train,1,Parçalanma,-13
+A,02,47,train,1,Kaçırma,-62
+B,02,47,train,1,Fazla aday,2
+B,02,47,train,1,Parçalanma,-55
+B,02,47,train,1,Kaçırma,-62
+A,02,48,train,1,Fazla aday,12
+A,02,48,train,1,Kaçırma,-62
+B,02,48,train,1,Fazla aday,2
+B,02,48,train,1,Kaçırma,-61
+A,02,49,train,1,Fazla aday,12
+A,02,49,train,1,Kaçırma,-62
+A,02,49,train,1,Parçalanma,-13
+B,02,49,train,1,Fazla aday,2
+B,02,49,train,1,Kaçırma,-61
+A,02,50,train,1,Fazla aday,16
+A,02,50,train,1,Birleşme,17
+A,02,50,train,1,Kaçırma,-62
+A,02,50,train,1,Parçalanma,-13
+B,02,50,train,1,Parçalanma,-55
+A,02,51,train,1,Fazla aday,11
+A,02,51,train,1,Birleşme,14
+A,02,51,train,1,Parçalanma,-13
+A,02,51,train,1,Kaçırma,-62
+B,02,51,train,1,Fazla aday,11
+B,02,51,train,1,Kaçırma,-62
+A,02,52,train,1,Fazla aday,4
+A,02,52,train,1,Birleşme,16
+A,02,52,train,1,Parçalanma,-13
+A,02,52,train,1,Kaçırma,-62
+B,02,52,train,1,Kaçırma,-62
+A,02,53,train,1,Fazla aday,15
+A,02,53,train,1,Birleşme,16
+A,02,53,train,1,Kaçırma,-62
+A,02,53,train,1,Parçalanma,-13
+B,02,53,train,1,Fazla aday,7
+B,02,53,train,1,Parçalanma,-59
+B,02,53,train,1,Kaçırma,-62
+A,02,54,train,1,Fazla aday,17
+A,02,54,train,1,Birleşme,18
+A,02,54,train,1,Parçalanma,-67
+A,02,54,train,1,Kaçırma,-62
+B,02,54,train,1,Parçalanma,-55
+B,02,54,train,1,Kaçırma,-62
+A,02,55,train,1,Fazla aday,21
+A,02,55,train,1,Parçalanma,-13
+A,02,55,train,1,Kaçırma,-62
+B,02,55,train,1,Fazla aday,15
+B,02,55,train,1,Kaçırma,-62
+A,02,56,train,1,Fazla aday,7
+A,02,56,train,1,Kaçırma,-62
+B,02,56,train,1,Kaçırma,-62
+A,02,57,train,1,Fazla aday,9
+A,02,57,train,1,Kaçırma,-62
+A,02,57,train,1,Parçalanma,-67
+B,02,57,train,1,Fazla aday,2
+B,02,57,train,1,Parçalanma,-55
+B,02,57,train,1,Kaçırma,-62
+A,02,58,train,1,Fazla aday,18
+A,02,58,train,1,Kaçırma,-67
+A,02,58,train,1,Parçalanma,-13
+B,02,58,train,1,Parçalanma,-55
+B,02,58,train,1,Kaçırma,-62
+A,02,59,train,1,Fazla aday,15
+A,02,59,train,1,Kaçırma,-62
+A,02,59,train,1,Parçalanma,-67
+B,02,59,train,1,Fazla aday,18
+B,02,59,train,1,Kaçırma,-62
+A,02,60,train,1,Fazla aday,13
+A,02,60,train,1,Kaçırma,-62
+A,02,60,train,1,Parçalanma,-13
+B,02,60,train,1,Fazla aday,15
+B,02,60,train,1,Kaçırma,-62
+A,02,61,train,1,Fazla aday,17
+A,02,61,train,1,Kaçırma,-62
+A,02,61,train,1,Parçalanma,-67
+B,02,61,train,1,Fazla aday,8
+B,02,61,train,1,Parçalanma,-55
+B,02,61,train,1,Kaçırma,-62
+A,02,62,train,1,Fazla aday,6
+A,02,62,train,1,Kaçırma,-62
+A,02,62,train,1,Parçalanma,-13
+B,02,62,train,1,Fazla aday,2
+B,02,62,train,1,Kaçırma,-62
+B,02,62,train,1,Parçalanma,-55
+A,02,63,train,1,Fazla aday,8
+A,02,63,train,1,Kaçırma,-62
+A,02,63,train,1,Parçalanma,-13
+B,02,63,train,1,Fazla aday,18
+B,02,63,train,1,Kaçırma,-62
+A,02,64,train,1,Fazla aday,8
+A,02,64,train,1,Kaçırma,-62
+A,02,64,train,1,Parçalanma,-13
+B,02,64,train,1,Fazla aday,20
+B,02,64,train,1,Kaçırma,-62
+A,02,65,train,1,Fazla aday,17
+A,02,65,train,1,Kaçırma,-62
+A,02,65,train,1,Parçalanma,-13
+B,02,65,train,1,Fazla aday,2
+B,02,65,train,1,Kaçırma,-62
+A,02,66,train,1,Fazla aday,19
+A,02,66,train,1,Kaçırma,-62
+A,02,66,train,1,Parçalanma,-13
+B,02,66,train,1,Fazla aday,2
+B,02,66,train,1,Parçalanma,-55
+B,02,66,train,1,Kaçırma,-62
+A,02,67,train,1,Fazla aday,34
+A,02,67,train,1,Parçalanma,-13
+A,02,67,train,1,Kaçırma,-62
+B,02,67,train,1,Fazla aday,4
+B,02,67,train,1,Parçalanma,-55
+B,02,67,train,1,Kaçırma,-62
+A,02,68,train,1,Fazla aday,12
+A,02,68,train,1,Kaçırma,-62
+A,02,68,train,1,Parçalanma,-13
+B,02,68,train,1,Fazla aday,3
+B,02,68,train,1,Kaçırma,-61
+A,02,69,train,1,Fazla aday,16
+A,02,69,train,1,Kaçırma,-62
+A,02,69,train,1,Parçalanma,-13
+B,02,69,train,1,Kaçırma,-61
+A,02,70,train,1,Fazla aday,18
+A,02,70,train,1,Kaçırma,-62
+A,02,70,train,1,Parçalanma,-13
+B,02,70,train,1,Kaçırma,-62
+A,02,71,train,1,Fazla aday,18
+A,02,71,train,1,Kaçırma,-62
+A,02,71,train,1,Parçalanma,-13
+B,02,71,train,1,Fazla aday,15
+B,02,71,train,1,Kaçırma,-62
+A,02,72,train,1,Fazla aday,5
+A,02,72,train,1,Kaçırma,-62
+A,02,72,train,1,Parçalanma,-13
+B,02,72,train,1,Kaçırma,-62
+A,02,73,train,1,Fazla aday,7
+A,02,73,train,1,Parçalanma,-13
+A,02,73,train,1,Kaçırma,-62
+B,02,73,train,1,Parçalanma,-55
+B,02,73,train,1,Kaçırma,-62
+A,02,74,train,1,Fazla aday,16
+A,02,74,train,1,Parçalanma,-13
+A,02,74,train,1,Kaçırma,-62
+B,02,74,train,1,Kaçırma,-62
+A,02,75,train,1,Fazla aday,13
+A,02,75,train,1,Kaçırma,-62
+A,02,75,train,1,Parçalanma,-13
+B,02,75,train,1,Fazla aday,3
+B,02,75,train,1,Kaçırma,-62
+A,02,76,train,1,Fazla aday,12
+A,02,76,train,1,Kaçırma,-62
+A,02,76,train,1,Parçalanma,-13
+B,02,76,train,1,Kaçırma,-62
+A,02,77,train,1,Fazla aday,14
+A,02,77,train,1,Kaçırma,-62
+A,02,77,train,1,Parçalanma,-13
+B,02,77,train,1,Kaçırma,-62
+A,02,78,train,1,Fazla aday,9
+A,02,78,train,1,Kaçırma,-62
+A,02,78,train,1,Parçalanma,-13
+B,02,78,train,1,Fazla aday,3
+B,02,78,train,1,Kaçırma,-62
+A,02,79,train,1,Fazla aday,14
+A,02,79,train,1,Parçalanma,-13
+A,02,79,train,1,Kaçırma,-67
+B,02,79,train,1,Kaçırma,-62
+A,02,80,train,1,Fazla aday,2
+A,02,80,train,1,Kaçırma,-62
+A,02,80,train,1,Parçalanma,-13
+B,02,80,train,1,Kaçırma,-62
+A,02,81,train,1,Fazla aday,18
+A,02,81,train,1,Kaçırma,-62
+A,02,81,train,1,Parçalanma,-13
+B,02,81,train,1,Kaçırma,-62
+A,02,82,train,1,Fazla aday,2
+A,02,82,train,1,Parçalanma,-13
+A,02,82,train,1,Kaçırma,-62
+B,02,82,train,1,Fazla aday,2
+B,02,82,train,1,Kaçırma,-62
+A,02,83,train,1,Fazla aday,14
+A,02,83,train,1,Kaçırma,-62
+A,02,83,train,1,Parçalanma,-67
+B,02,83,train,1,Fazla aday,4
+B,02,83,train,1,Kaçırma,-62
+A,02,84,train,1,Fazla aday,2
+A,02,84,train,1,Parçalanma,-67
+A,02,84,train,1,Kaçırma,-62
+B,02,84,train,1,Fazla aday,2
+B,02,84,train,1,Kaçırma,-62
+A,02,85,train,1,Fazla aday,23
+A,02,85,train,1,Parçalanma,-67
+A,02,85,train,1,Kaçırma,-62
+B,02,85,train,1,Kaçırma,-62
+A,02,86,train,1,Fazla aday,29
+A,02,86,train,1,Parçalanma,-13
+A,02,86,train,1,Kaçırma,-62
+B,02,86,train,1,Parçalanma,-68
+B,02,86,train,1,Kaçırma,-62
+A,02,87,train,1,Fazla aday,29
+A,02,87,train,1,Birleşme,3
+A,02,87,train,1,Kaçırma,-62
+A,02,87,train,1,Parçalanma,-4
+B,02,87,train,1,Fazla aday,3
+B,02,87,train,1,Birleşme,4
+B,02,87,train,1,Kaçırma,-62
+A,02,88,train,1,Fazla aday,32
+A,02,88,train,1,Kaçırma,-62
+A,02,88,train,1,Parçalanma,-4
+B,02,88,train,1,Fazla aday,18
+B,02,88,train,1,Kaçırma,-62
+B,02,88,train,1,Parçalanma,-68
+A,02,89,train,1,Fazla aday,30
+A,02,89,train,1,Kaçırma,-62
+A,02,89,train,1,Parçalanma,-67
+B,02,89,train,1,Fazla aday,16
+B,02,89,train,1,Kaçırma,-62
+B,02,89,train,1,Parçalanma,-68
+A,02,90,train,1,Fazla aday,3
+A,02,90,train,1,Birleşme,5
+A,02,90,train,1,Kaçırma,-61
+A,02,90,train,1,Parçalanma,-67
+B,02,90,train,1,Birleşme,3
+B,02,90,train,1,Kaçırma,-61
+A,02,91,train,1,Fazla aday,25
+A,02,91,train,1,Birleşme,4
+A,02,91,train,1,Kaçırma,-61
+A,02,91,train,1,Parçalanma,-67
+B,02,91,train,1,Birleşme,3
+B,02,91,train,1,Fazla aday,23
+B,02,91,train,1,Kaçırma,-61

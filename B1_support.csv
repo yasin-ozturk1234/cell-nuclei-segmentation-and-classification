@@ -1,0 +1,7 @@
+split,sequence,n,frames
+test,01,19,11
+test,02,22,1
+train,01,8,4
+train,02,91,11
+val,01,60,8
+val,02,7,7
