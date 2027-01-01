@@ -4,9 +4,35 @@
 
 Bu çalışma aynı iki zaman dizisinde vizedeki Pipeline A’yı ve sıfırdan eğitilen U-Net’i karşılaştırır. Hedef, bir çekirdekten ve bir karenin tüm çekirdeklerinden sekans kimliğini tahmin etmektir. Birincil sonuç A–D15 ve B–D15 çekirdek düzeyi dengeli doğruluğudur. Kod sınıf 0 için 01, sınıf 1 için 02 kullanır.
 
-## İlk kayıt • Tahminler
+[Ana çalışma](main.ipynb) · [U-Net eğitimi](UNet_Starter.ipynb) · [Kurulum](#başlarken) · [Deney ayarları](config.json)
 
-İki yöntem için D01–D16 doğrulama ve test tahminleri sabitlendi. Bu kayıtta 8.875 çekirdek gözlemi, 328 yöntem–kare kaydı ve 42.720 tahmin satırı bulunur. Test ölçümleri ikinci kayıtta eklenecektir.
+## Test sonuçları
+
+| Ölçüt | Pipeline A | U-Net |
+|---|---:|---:|
+| Dice (ST) | 0,8512 | 0,9577 |
+| IoU (ST) | 0,7419 | 0,9192 |
+| Sayım MAE (TRA) | 6,29 | 1,56 |
+| D15 çekirdek düzeyi dengeli doğruluk | %68,90 | %60,29 |
+
+34 test karesinde U-Net, ST maskeleriyle daha yüksek örtüşme ve TRA sayımlarına göre daha düşük hata sağladı. D15 deneyinde Pipeline A ile bulunan çekirdeklerde sekans tahmini daha başarılıydı. İki yöntem farklı sayıda nesne ürettiği için bu karşılaştırma aynı çekirdekler üzerinde yapılmış eşleştirilmiş bir deney olarak yorumlanamaz.
+
+[Segmentasyon özeti](sonuclar/segmentasyon/segmentation_summary.csv) · [D01–D16 sonuçları](sonuclar/siniflandirma/metrics.csv)
+
+## Depo düzeni
+
+| Klasör | İçerik |
+|---|---|
+| [envanter](envanter/) | Başlangıç envanteri, kare bölünmesi ve izler |
+| [deneyler](deneyler/) | Eğitim günlüğü, doğrulama seçimleri, tahminler ve koşu sırasında üretilen envanter |
+| [oznitelikler](oznitelikler/) | Çekirdek ve kare tabloları, doku ölçümleri ve öznitelik seçimi |
+| [sonuclar](sonuclar/) | [Segmentasyon](sonuclar/segmentasyon/), [sınıflandırma](sonuclar/siniflandirma/), [kontroller](sonuclar/kontroller/) ve [ek analizler](sonuclar/ek_analizler/) |
+
+Mevcut sonuçları veri setini indirmeden kontrol etmek için bağımlılıkları kurduktan sonra depo kökünde `python denetle.py olcum` çalıştırın. Betik, başlangıçtaki ve deney sırasında üretilen bölünme tablolarını karşılaştırır.
+
+## Deney kayıtları
+
+İki yöntem için D01–D16 doğrulama ve test tahminleri sabitlendi. Bu kayıtta 8.875 çekirdek gözlemi, 328 yöntem–kare kaydı ve 42.720 tahmin satırı bulunur. [İlk kayıt](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commit/9632a3c2d32fccf8ff5a915937ea29304942d37d) tahminleri içerir. Test ölçümleri [ikinci kayıtta](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commits/main/) ayrı tutuldu.
 
 Her iki yöntemde D12 için doğrulamada D10 seçildi. Son işlemde temel bağlı bileşen yaklaşımı seçildi. D16 oy eşitliğinde ortalama uzaklığı daha küçük olan sınıfı, ikinci eşitlikte sınıf 0’ı kullanır. Denetim betiğindeki ters karşılaştırma düzeltildi, kaydedilmiş tahminler değişmedi.
 
@@ -45,6 +71,8 @@ Her aşama için ilk hücrede modu ayarlayın ve en baştan tüm hücreleri çal
 | olcum | Kilit.zip ve ilk Git kimliği | Sonuc.zip ve arşiv içinde On_Inceleme.pdf |
 | rapor | Sonuc.zip, iki Git kimliği, depo URL’si ve beş yorum | Ozel_Teslim.zip ve arşiv içinde Rapor.pdf |
 
+Aşağıdaki iki kayıt adımı deneyi yeni bir depoda tekrarlamak içindir. Bu aşamalar arşivlerin özgün dosya düzenini kullanır. Yukarıdaki klasör düzeni iki kayıt tamamlandıktan sonra uygulanır.
+
 **Birinci Git kaydı.** `Kilit.zip` içindeki yalnız `commit_1/` klasörünün içeriğini depo köküne kopyalayın. Bu paketin orijinal, çıktısız iki defterini, README’yi, requirements.txt dosyasını, denetim kodunu ve .gitignore dosyasını aynı kayda ekleyin. Deneyde kod değiştiyse kullanılan güncel kaynakları çıktılarını temizleyerek ekleyin. `predictions.csv`, `config.json`, `split.csv` ve eğitim kaydının bulunduğunu doğrulayın. Henüz test metrikleri bulunmamalıdır. Örnek mesaj “Kaynak kodu, ayarları ve test tahminlerini sabitle”. Gerçek Git kimliğini kopyalayın. İlk ZIP’i değiştirmeyin.
 
 **İkinci Git kaydı.** `ASAMA = "olcum"` ve `COMMIT_1` alanını doldurun. Yeni ölçüm aşaması kilitli dosyaların özetlerini denetler. `Sonuc.zip` içinden yalnız `commit_2/` içeriğini depo köküne ekleyin. `metrics.csv`, `segmentation.csv` ve kontrol dosyalarını doğrulayın. Örnek mesaj “Sabit tahminlerin test ölçümlerini ve kontrol sonuçlarını ekle”. İkinci Git kimliğini alın. Kimliklerin depoya ait olduğu ayrıca elle doğrulanmalıdır. Kod yalnız biçimi ve dosya bütünlüğünü denetler.
@@ -67,7 +95,7 @@ Her aşama için ilk hücrede modu ayarlayın ve en baştan tüm hücreleri çal
 
 ## Otomatik denetim
 
-Proje kökünde `python denetle.py` çıktısız defter yapısını, Python sözdizimini ve başlangıç envanterini denetler. İlk kayıt öncesi `python denetle.py tahmin` ile tahmin anahtarlarını ve D16 oylarını kontrol edin. İkinci kayıt öncesi `python denetle.py olcum` ile 64 ölçüm satırını, doğruluk ve dengeli doğruluk hesaplarını yeniden kontrol edin. Komutlar defterleri çalıştırmaz.
+Proje kökünde `python denetle.py` çıktısız defter yapısını, Python sözdizimini ve başlangıç envanterini denetler. İlk sürümde, ilk kayıt öncesi `python denetle.py tahmin` ile tahmin anahtarlarını ve D16 oylarını kontrol edin. İkinci kayıtta ve güncel sürümde `python denetle.py olcum` ile 64 ölçüm satırını, doğruluk ve dengeli doğruluk hesaplarını yeniden kontrol edin. Komutlar defterleri çalıştırmaz.
 
 ## Dosya sözlüğü
 

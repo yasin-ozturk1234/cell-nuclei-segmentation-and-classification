@@ -7,13 +7,16 @@ import nbformat
 import pandas as pd
 
 
+KOK = Path(__file__).resolve().parent
+
+
 def oku(f):
-    return pd.read_csv(f, dtype={"sequence": str}, float_precision="round_trip")
+    return pd.read_csv(KOK / f, dtype={"sequence": str}, float_precision="round_trip")
 
 
 def kontrol(etap):
     for ad in ["UNet_Starter.ipynb", "main.ipynb"]:
-        nb = nbformat.read(ad, as_version=4)
+        nb = nbformat.read(KOK / ad, as_version=4)
         nbformat.validate(nb)
         for i, hucre in enumerate(nb.cells):
             if hucre.cell_type == "code":
@@ -36,8 +39,8 @@ def kontrol(etap):
     print("Kaynak ve envanter kontrolleri geçti.")
     if etap == "kaynak":
         return
-    pd.testing.assert_frame_equal(d, oku("split.csv"))
-    p = oku("predictions.csv")
+    pd.testing.assert_frame_equal(d, oku("deneyler/envanter/split.csv"))
+    p = oku("deneyler/predictions.csv")
     assert not p.duplicated(["method", "sequence", "frame", "exp", "obj"]).any()
     assert p.pred.isin([-1, 0, 1]).all()
     assert (p.sequence.astype(int) - 1 == p.target).all()
@@ -66,9 +69,9 @@ def kontrol(etap):
         assert expected == r.pred
     print("Tahmin ve oy kontrolleri geçti.")
     if etap == "tahmin":
-        assert not Path("metrics.csv").exists(), "İlk aşamada test metriği bulunmamalı."
+        assert not (KOK / "sonuclar/siniflandirma/metrics.csv").exists(), "İlk aşamada test metriği bulunmamalı."
         return
-    met = oku("metrics.csv")
+    met = oku("sonuclar/siniflandirma/metrics.csv")
     assert len(met) == 64 and not met.duplicated(["method", "exp", "split"]).any()
     for r in met.itertuples():
         g = p[(p.method == r.method) & (p.exp == r.exp) & (p.split == r.split)]
@@ -77,7 +80,7 @@ def kontrol(etap):
         if r.n0 * r.n1:
             dd = sum((g[g.target == i].pred == i).mean() for i in (0, 1)) / 2
             assert abs(dd - r.balanced) < 1e-9
-    assert len(oku("segmentation.csv")) == 328
+    assert len(oku("sonuclar/segmentasyon/segmentation.csv")) == 328
     print("Ölçüm ve örnek sayısı kontrolleri geçti.")
 
 
