@@ -1,0 +1,721 @@
+{
+  "seed": 29030,
+  "unet": {
+    "seed": 29030,
+    "pilot": false,
+    "train": [
+      [
+        "01",
+        43
+      ],
+      [
+        "01",
+        44
+      ],
+      [
+        "01",
+        45
+      ],
+      [
+        "01",
+        46
+      ],
+      [
+        "01",
+        47
+      ],
+      [
+        "01",
+        48
+      ],
+      [
+        "01",
+        49
+      ],
+      [
+        "01",
+        50
+      ],
+      [
+        "01",
+        51
+      ],
+      [
+        "01",
+        52
+      ],
+      [
+        "01",
+        53
+      ],
+      [
+        "01",
+        54
+      ],
+      [
+        "01",
+        55
+      ],
+      [
+        "01",
+        56
+      ],
+      [
+        "01",
+        57
+      ],
+      [
+        "01",
+        58
+      ],
+      [
+        "01",
+        59
+      ],
+      [
+        "01",
+        60
+      ],
+      [
+        "01",
+        61
+      ],
+      [
+        "01",
+        62
+      ],
+      [
+        "01",
+        63
+      ],
+      [
+        "01",
+        64
+      ],
+      [
+        "01",
+        65
+      ],
+      [
+        "01",
+        66
+      ],
+      [
+        "01",
+        67
+      ],
+      [
+        "01",
+        68
+      ],
+      [
+        "01",
+        69
+      ],
+      [
+        "01",
+        70
+      ],
+      [
+        "01",
+        71
+      ],
+      [
+        "01",
+        72
+      ],
+      [
+        "01",
+        73
+      ],
+      [
+        "01",
+        74
+      ],
+      [
+        "01",
+        75
+      ],
+      [
+        "01",
+        76
+      ],
+      [
+        "01",
+        77
+      ],
+      [
+        "01",
+        78
+      ],
+      [
+        "01",
+        79
+      ],
+      [
+        "01",
+        80
+      ],
+      [
+        "01",
+        81
+      ],
+      [
+        "01",
+        82
+      ],
+      [
+        "01",
+        83
+      ],
+      [
+        "01",
+        84
+      ],
+      [
+        "01",
+        85
+      ],
+      [
+        "01",
+        86
+      ],
+      [
+        "01",
+        87
+      ],
+      [
+        "01",
+        88
+      ],
+      [
+        "01",
+        89
+      ],
+      [
+        "01",
+        90
+      ],
+      [
+        "01",
+        91
+      ],
+      [
+        "02",
+        43
+      ],
+      [
+        "02",
+        44
+      ],
+      [
+        "02",
+        45
+      ],
+      [
+        "02",
+        46
+      ],
+      [
+        "02",
+        47
+      ],
+      [
+        "02",
+        48
+      ],
+      [
+        "02",
+        49
+      ],
+      [
+        "02",
+        50
+      ],
+      [
+        "02",
+        51
+      ],
+      [
+        "02",
+        52
+      ],
+      [
+        "02",
+        53
+      ],
+      [
+        "02",
+        54
+      ],
+      [
+        "02",
+        55
+      ],
+      [
+        "02",
+        56
+      ],
+      [
+        "02",
+        57
+      ],
+      [
+        "02",
+        58
+      ],
+      [
+        "02",
+        59
+      ],
+      [
+        "02",
+        60
+      ],
+      [
+        "02",
+        61
+      ],
+      [
+        "02",
+        62
+      ],
+      [
+        "02",
+        63
+      ],
+      [
+        "02",
+        64
+      ],
+      [
+        "02",
+        65
+      ],
+      [
+        "02",
+        66
+      ],
+      [
+        "02",
+        67
+      ],
+      [
+        "02",
+        68
+      ],
+      [
+        "02",
+        69
+      ],
+      [
+        "02",
+        70
+      ],
+      [
+        "02",
+        71
+      ],
+      [
+        "02",
+        72
+      ],
+      [
+        "02",
+        73
+      ],
+      [
+        "02",
+        74
+      ],
+      [
+        "02",
+        75
+      ],
+      [
+        "02",
+        76
+      ],
+      [
+        "02",
+        77
+      ],
+      [
+        "02",
+        78
+      ],
+      [
+        "02",
+        79
+      ],
+      [
+        "02",
+        80
+      ],
+      [
+        "02",
+        81
+      ],
+      [
+        "02",
+        82
+      ],
+      [
+        "02",
+        83
+      ],
+      [
+        "02",
+        84
+      ],
+      [
+        "02",
+        85
+      ],
+      [
+        "02",
+        86
+      ],
+      [
+        "02",
+        87
+      ],
+      [
+        "02",
+        88
+      ],
+      [
+        "02",
+        89
+      ],
+      [
+        "02",
+        90
+      ],
+      [
+        "02",
+        91
+      ]
+    ],
+    "val": [
+      [
+        "01",
+        22
+      ],
+      [
+        "01",
+        23
+      ],
+      [
+        "01",
+        24
+      ],
+      [
+        "01",
+        25
+      ],
+      [
+        "01",
+        26
+      ],
+      [
+        "01",
+        27
+      ],
+      [
+        "01",
+        28
+      ],
+      [
+        "01",
+        29
+      ],
+      [
+        "01",
+        30
+      ],
+      [
+        "01",
+        31
+      ],
+      [
+        "01",
+        32
+      ],
+      [
+        "01",
+        33
+      ],
+      [
+        "01",
+        34
+      ],
+      [
+        "01",
+        35
+      ],
+      [
+        "01",
+        36
+      ],
+      [
+        "01",
+        37
+      ],
+      [
+        "02",
+        22
+      ],
+      [
+        "02",
+        23
+      ],
+      [
+        "02",
+        24
+      ],
+      [
+        "02",
+        25
+      ],
+      [
+        "02",
+        26
+      ],
+      [
+        "02",
+        27
+      ],
+      [
+        "02",
+        28
+      ],
+      [
+        "02",
+        29
+      ],
+      [
+        "02",
+        30
+      ],
+      [
+        "02",
+        31
+      ],
+      [
+        "02",
+        32
+      ],
+      [
+        "02",
+        33
+      ],
+      [
+        "02",
+        34
+      ],
+      [
+        "02",
+        35
+      ],
+      [
+        "02",
+        36
+      ],
+      [
+        "02",
+        37
+      ]
+    ],
+    "patch": 256,
+    "batch": 8,
+    "max_epochs": 30,
+    "patience": 5,
+    "lr": 0.001,
+    "threshold": 0.5,
+    "lo": 0,
+    "hi": 255,
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "best_epoch": 9,
+    "val_dice": 0.9624377401441305,
+    "reference": "ST",
+    "seconds": 311.02,
+    "hardware": "Tesla T4",
+    "cuda": "13.0",
+    "numpy": "2.4.6"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "skimage": "0.25.2",
+    "opencv": "5.1.0",
+    "pillow": "13.0.0",
+    "matplotlib": "3.10.0",
+    "cpu": "x86_64"
+  },
+  "classic": {
+    "percentile": [
+      1,
+      99
+    ],
+    "epsilon": 1e-05,
+    "gaussian": [
+      5,
+      5
+    ],
+    "sigma": 0,
+    "threshold": 50,
+    "closing": "5x5 square",
+    "iterations": 1
+  },
+  "components": {
+    "min_area": 20,
+    "connectivity": 8,
+    "border": "keep",
+    "h_maxima": 4,
+    "watershed": {
+      "A": false,
+      "B": false
+    }
+  },
+  "histogram_bins": 256,
+  "range": [
+    0,
+    255
+  ],
+  "glcm": {
+    "levels": 32,
+    "distance": 1,
+    "angles": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "symmetric": true
+  },
+  "clahe": {
+    "clipLimit": 2.0,
+    "tileGridSize": [
+      8,
+      8
+    ]
+  },
+  "std_ddof": 0,
+  "class_ddof": 1,
+  "bias": false,
+  "fisher": true,
+  "spearman": 0.9,
+  "fisher_epsilon": 1e-12,
+  "d12": {
+    "A": "D10",
+    "B": "D10"
+  },
+  "frame_features": [
+    "mean_avg",
+    "mean_sd",
+    "mean_med",
+    "median_avg",
+    "median_sd",
+    "median_med",
+    "std_avg",
+    "std_sd",
+    "std_med",
+    "min_avg",
+    "min_sd",
+    "min_med",
+    "max_avg",
+    "max_sd",
+    "max_med",
+    "skew_avg",
+    "skew_sd",
+    "skew_med",
+    "kurt_avg",
+    "kurt_sd",
+    "kurt_med",
+    "entropy_avg",
+    "entropy_sd",
+    "entropy_med",
+    "area_avg",
+    "area_sd",
+    "area_med",
+    "perimeter_avg",
+    "perimeter_sd",
+    "perimeter_med",
+    "circularity_avg",
+    "circularity_sd",
+    "circularity_med",
+    "eccentricity_avg",
+    "eccentricity_sd",
+    "eccentricity_med",
+    "solidity_avg",
+    "solidity_sd",
+    "solidity_med",
+    "major_avg",
+    "major_sd",
+    "major_med",
+    "minor_avg",
+    "minor_sd",
+    "minor_med",
+    "ratio_avg",
+    "ratio_sd",
+    "ratio_med",
+    "contrast_avg",
+    "contrast_sd",
+    "contrast_med",
+    "dissimilarity_avg",
+    "dissimilarity_sd",
+    "dissimilarity_med",
+    "homogeneity_avg",
+    "homogeneity_sd",
+    "homogeneity_med",
+    "energy_avg",
+    "energy_sd",
+    "energy_med",
+    "asm_avg",
+    "asm_sd",
+    "asm_med",
+    "correlation_avg",
+    "correlation_sd",
+    "correlation_med",
+    "joint_entropy_avg",
+    "joint_entropy_sd",
+    "joint_entropy_med",
+    "max_prob_avg",
+    "max_prob_sd",
+    "max_prob_med"
+  ],
+  "cell_features": [
+    "mean",
+    "median",
+    "std",
+    "min",
+    "max",
+    "skew",
+    "kurt",
+    "entropy",
+    "area",
+    "perimeter",
+    "circularity",
+    "eccentricity",
+    "solidity",
+    "major",
+    "minor",
+    "ratio",
+    "contrast",
+    "dissimilarity",
+    "homogeneity",
+    "energy",
+    "asm",
+    "correlation",
+    "joint_entropy",
+    "max_prob"
+  ],
+  "constant_handling": "NA, development median, remove all-missing or constant columns",
+  "reference": "ST for pixels, TRA for counts, GT for annotated nuclei only",
+  "d15": "per nucleus min-max",
+  "model_digest": "5c7714dc68015fd48e738f75b8e9e8f9e55c8cef55e1f52f7a80ff53cfb0d0e0"
+}
