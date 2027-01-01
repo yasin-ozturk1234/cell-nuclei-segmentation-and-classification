@@ -1,112 +1,144 @@
-# Hücre çekirdeklerinden görüntü sekansını belirleme
+# Klasik Görüntü İşleme ve U-Net ile Hücre Çekirdeği Segmentasyonu ve Sekans Sınıflandırması
 
-**Yasin Öztürk • Üsküdar Üniversitesi • Görüntü İşleme • 2026–2027 güz dönemi**
+**Yasin Öztürk · Üsküdar Üniversitesi · Görüntü İşleme · 2026–2027 Güz Dönemi**
 
-Bu çalışma aynı iki zaman dizisinde vizedeki Pipeline A’yı ve sıfırdan eğitilen U-Net’i karşılaştırır. Hedef, bir çekirdekten ve bir karenin tüm çekirdeklerinden sekans kimliğini tahmin etmektir. Birincil sonuç A–D15 ve B–D15 çekirdek düzeyi dengeli doğruluğudur. Kod sınıf 0 için 01, sınıf 1 için 02 kullanır.
+[Ana çalışma](main.ipynb) · [U-Net eğitimi](UNet_Starter.ipynb) · [Deney ayarları](config.json) · [Segmentasyon sonuçları](sonuclar/segmentasyon/segmentation_summary.csv) · [Sınıflandırma sonuçları](sonuclar/siniflandirma/metrics.csv)
 
-[Ana çalışma](main.ipynb) · [U-Net eğitimi](UNet_Starter.ipynb) · [Kurulum](#başlarken) · [Deney ayarları](config.json)
+## 1. Proje hakkında
 
-## Test sonuçları
+Bir hücre çekirdeğinin şekli ve dokusu, görüntünün hangi mikroskopi kaydından geldiğini ne ölçüde gösterir? Aynı karedeki tüm çekirdeklerin kararları birleştirildiğinde başarı nasıl değişir?
 
-| Ölçüt | Pipeline A | U-Net |
+Bu çalışmada [vize projesindeki klasik sayım yöntemi](https://github.com/yasin-ozturk1234/classical-cell-counting-image-processing) ve sıfırdan eğitilen U-Net aynı görüntülere uygulandı. Her yöntemin ürettiği maskelerden öznitelikler çıkarıldı. Sınıflandırma hedefi, Fluo-N2DH-GOWT1 veri kümesindeki iki sekansın kimliğidir. Sekans 01 sınıf 0, sekans 02 sınıf 1 olarak kodlandı.
+
+**Temel bulgu** — U-Net çekirdekleri daha düşük sayım hatasıyla saptadı. Tek çekirdekten sekans tahmininde ise klasik maskelerle daha yüksek D15 dengeli doğruluğu elde edildi.
+
+## 2. Veri seti ve deneysel tasarım
+
+[Cell Tracking Challenge eğitim arşivi](https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip) iki sekansın her birinde 92 adet 1024 × 1024 piksellik görüntü içerir. Rastgele tohum **29030** olarak belirlendi. Yama çıkarımından önce iki sekansa aynı zaman blokları uygulandı.
+
+| Grup | Her sekanstaki kare indeksleri | Toplam kare | Kullanım |
+|---|---|---:|---|
+| Geliştirme | 043–091 | 98 | Eğitim, öznitelik seçimi ve sınıf merkezleri |
+| Doğrulama | 022–037 | 32 | Model, son işlem ve D12 seçimi |
+| Test | 000–016 | 34 | Sabitlenmiş tahminlerin değerlendirilmesi |
+| Tampon | 017–021 ve 038–042 | 20 | Gruplar arasında zaman aralığı bırakılması |
+
+Piksel uyumu için bilgisayar destekli ST maskeleri, sayım ve iz analizi için TRA işaretleri kullanıldı. Uzmanların çizdiği GT maskeleriyle yalnızca ortak eşleşmeler değerlendirildi. Üç final test karesi vize çalışmasında da yer aldı. Aynı çekirdek farklı karelerde tekrar görülebildiği için gözlemler biyolojik olarak bağımsız kabul edilmedi.
+
+[Kare bölünmesi](envanter/split.csv) · [İz kesişimleri](envanter/tracks.csv) · [Vizeyle kesişim](envanter/midterm_overlap.csv)
+
+## 3. Yöntemler
+
+**A — Klasik yöntem.** Görüntü 1. ve 99. yüzdelikler arasında gerildi. 5 × 5 Gauss filtresi, 50 eşiği ve 5 × 5 morfolojik kapama uygulandı.
+
+**B — U-Net.** 256 × 256 piksellik yamalarla sıfırdan eğitilen ağın olasılık haritasına 0,50 eşik uygulandı. Eğitim 14 epoch sürdü. Ortalama doğrulama ST Dice değerinin 0,9624 olduğu 9. epoch seçildi.
+
+Her iki yöntemde sekiz komşulukla bağlı bileşenler belirlendi ve 20 pikselden küçük nesneler çıkarıldı. Watershed doğrulamada sayım hatasını artırdığı için temel yöntem korundu.
+
+### Öznitelik çıkarımı ve seçim
+
+Her çekirdek için sekizer yoğunluk, şekil ve doku ölçüsü hesaplandı. Doku analizinde 32 gri düzey, bir piksel uzaklık ve dört yönde gri düzey eş oluşum matrisi (GLCM) kullanıldı. Her özniteliğin kare içi ortalaması, standart sapması ve medyanı alınarak 72 kare özelliği oluşturuldu.
+
+Eksik değerlerin tamamlanması, Fisher sıralaması, Cohen d, Spearman korelasyonuna göre seçim ve standartlaştırma için geliştirme kümesi kullanıldı. Sekans kodu, kare numarası, zaman, konum ve nesne kimliği sınıflandırıcıya verilmedi.
+
+### Sınıflandırma deneyleri
+
+| Deney | Birim | Yöntem |
+|---|---|---|
+| D01–D07 | Çekirdek | Yoğunluk, şekil ve doku grupları ile birleşimleri |
+| D08–D10 | Çekirdek | Seçilen ilk 10, 5 ve 3 özellik |
+| D11 | Çekirdek | En yüksek Fisher puanlı özellikte tek eşik |
+| D12 | Kare | Doğrulamada seçilen D10 tahminlerinin çoğunluk oyu |
+| D13–D14 | Kare | 72 istatistiksel özet ve bunlardan seçilen 10 özellik |
+| D15 | Çekirdek | Sekiz şekil ölçüsü ve çekirdek içinde normalize edilmiş sekiz doku ölçüsü |
+| D16 | Kare | D15 oyları, eşitlikte ortalama merkez uzaklığı |
+
+## 4. Test sonuçları
+
+| Ölçüt | A · Klasik | B · U-Net |
 |---|---:|---:|
 | Dice (ST) | 0,8512 | 0,9577 |
 | IoU (ST) | 0,7419 | 0,9192 |
 | Sayım MAE (TRA) | 6,29 | 1,56 |
-| D15 çekirdek düzeyi dengeli doğruluk | %68,90 | %60,29 |
+| Sayım RMSE (TRA) | 8,13 | 1,87 |
+| Ortalama işlem süresi (ms/kare) | 54,75 | 86,18 |
+| Saptanan test nesnesi | 999 | 844 |
+| **D15 dengeli doğruluk** | **%68,90** | **%60,29** |
+| D15 F1 | 0,7151 | 0,5800 |
+| D12, D13 ve D14 dengeli doğruluk | %100 | %100 |
+| D16 dengeli doğruluk | %100 | %94,12 |
 
-34 test karesinde U-Net, ST maskeleriyle daha yüksek örtüşme ve TRA sayımlarına göre daha düşük hata sağladı. D15 deneyinde Pipeline A ile bulunan çekirdeklerde sekans tahmini daha başarılıydı. İki yöntem farklı sayıda nesne ürettiği için bu karşılaştırma aynı çekirdekler üzerinde yapılmış eşleştirilmiş bir deney olarak yorumlanamaz.
+Birincil ölçüt D15 dengeli doğruluğudur. A ve B farklı nesneler ürettiğinden D15 sonuçları aynı çekirdeklerin bire bir karşılaştırması olarak yorumlanamaz. Kare kararları ise aynı 34 test karesine dayanır.
 
-[Segmentasyon özeti](sonuclar/segmentasyon/segmentation_summary.csv) · [D01–D16 sonuçları](sonuclar/siniflandirma/metrics.csv)
+Örneğin sekans 02’nin t008 karesinde TRA sayısı 23’tür. U-Net 23 çekirdek buldu, ancak D16’da 12 oy sekans 01’e, 11 oy sekans 02’ye gitti. Klasik yöntem 33 çekirdek bulmasına rağmen kareyi doğru sınıflandırdı.
 
-## Depo düzeni
+### Kontroller ve sınırlılıklar
 
-| Klasör | İçerik |
+- **Görsel değerlendirme.** İlk on doğrulama karesinde yanıtlar görüntü özellikleri değerlendirilmeden rastgele işaretlendi. İlk kayıt korundu. Beş doğru yanıt görsel ayırt etme becerisini ölçmez. Bu nedenle D12 ile insan başarısı arasında çıkarım yapılamaz. [Kontrol tablosundaki](sonuclar/kontroller/controls.csv) `visual / insan` satırı bu kaydı gösterir.
+- **Ön işleme.** Maskeler sabitken B–D07 test dengeli doğruluğu ham görüntüde %62,21, CLAHE sonrasında %56,83 oldu.
+- **B1 ve B2.** Sekans 02 testinde yalnız bir GT karesi bulunduğu için B1 skoru üretilmedi. B2’deki 21 ortak çekirdeğin 19’u aynı kareye aittir.
+- **B3 ve B4.** Arka plan tek başına %76,47 dengeli doğruluk sağladı. Test izlerinin sekans 01’de %95,7’si, sekans 02’de %65,6’sı geliştirmede de görüldü. Yeni mikroskop kayıtlarına genelleme için bağımsız sekanslar gereklidir.
+
+## 5. Depo yapısı
+
+| Konum | İçerik |
 |---|---|
-| [envanter](envanter/) | Başlangıç envanteri, kare bölünmesi ve izler |
-| [deneyler](deneyler/) | Eğitim günlüğü, doğrulama seçimleri, tahminler ve koşu sırasında üretilen envanter |
-| [oznitelikler](oznitelikler/) | Çekirdek ve kare tabloları, doku ölçümleri ve öznitelik seçimi |
-| [sonuclar](sonuclar/) | [Segmentasyon](sonuclar/segmentasyon/), [sınıflandırma](sonuclar/siniflandirma/), [kontroller](sonuclar/kontroller/) ve [ek analizler](sonuclar/ek_analizler/) |
+| [envanter/](envanter/) | Başlangıç kayıtları, veri bölünmesi, izler ve vize kesişimi |
+| [deneyler/](deneyler/) | [Eğitim günlüğü](deneyler/training.csv), [son işlem](deneyler/post_validation.csv), [kilitli tahminler](deneyler/predictions.csv) ve deney sırasında üretilen envanter |
+| [oznitelikler/](oznitelikler/) | [Çekirdekler](oznitelikler/cells.csv), [kareler](oznitelikler/frames.csv) ve [seçim istatistikleri](oznitelikler/selection.csv) |
+| [sonuclar/](sonuclar/) | [Segmentasyon](sonuclar/segmentasyon/), [sınıflandırma](sonuclar/siniflandirma/), [kontroller](sonuclar/kontroller/) ve [ek analizler](sonuclar/ek_analizler/) |
+| [denetle.py](denetle.py) | Defter, veri bölünmesi, tahmin, oylama ve ölçüm kontrolleri |
 
-Mevcut sonuçları veri setini indirmeden kontrol etmek için bağımlılıkları kurduktan sonra depo kökünde `python denetle.py olcum` çalıştırın. Betik, başlangıçtaki ve deney sırasında üretilen bölünme tablolarını karşılaştırır.
+## 6. Kurulum ve çalıştırma
 
-## Deney kayıtları
+### Kayıtlı sonuçları veri seti indirmeden denetleme
 
-İki yöntem için D01–D16 doğrulama ve test tahminleri sabitlendi. Bu kayıtta 8.875 çekirdek gözlemi, 328 yöntem–kare kaydı ve 42.720 tahmin satırı bulunur. [İlk kayıt](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commit/9632a3c2d32fccf8ff5a915937ea29304942d37d) tahminleri içerir. Test ölçümleri [ikinci kayıtta](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commits/main/) ayrı tutuldu.
+Depoyu indirin ve terminali `denetle.py` dosyasının bulunduğu klasörde açın. Python 3.12 ile Windows PowerShell üzerinde aşağıdaki komutları çalıştırın.
 
-Her iki yöntemde D12 için doğrulamada D10 seçildi. Son işlemde temel bağlı bileşen yaklaşımı seçildi. D16 oy eşitliğinde ortalama uzaklığı daha küçük olan sınıfı, ikinci eşitlikte sınıf 0’ı kullanır. Denetim betiğindeki ters karşılaştırma düzeltildi, kaydedilmiş tahminler değişmedi.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "pandas>=2.2,<3" "nbformat>=5.10,<6"
+.\.venv\Scripts\python.exe denetle.py olcum
+```
 
-U-Net eğitiminde Tesla T4 kullanıldı. Başlangıç ayarları yeniden üretim için korunmuştur. Nihai eğitimde PILOT=False ve tahmin üretiminde ASAMA="tahmin" kullanıldı. Çalışma sürümleri config.json içindedir.
+Linux veya macOS üzerinde aynı kontrol için aşağıdaki komutları kullanın.
 
-## Başlarken
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install "pandas>=2.2,<3" "nbformat>=5.10,<6"
+.venv/bin/python denetle.py olcum
+```
 
-Bu kaynak paketi çalıştırılabilir iki defteri ve gerçek veri envanterini içerir. Model, kişisel gözlemler, ölçüm çıktıları ve rapor deneyleri yürütürken oluşur. Eğitim ve gözlem öğrenciye aittir. Sonuçlar elde edilmeden performans iddiasında bulunulmaz.
+Denetim, 32 deneyin doğrulama ve test için toplam 64 ölçüm satırını, D16 oylarını ve 328 yöntem–kare kaydını kontrol eder. Son mesaj **Ölçüm ve örnek sayısı kontrolleri geçti.** olmalıdır. Bu işlem U-Net eğitimini çalıştırmaz.
 
-1. [Google Colab](https://colab.research.google.com/) içinde **Dosya → Not defteri yükle** ile bilgisayarınıza çıkardığınız `main.ipynb` dosyasını açın. ZIP dosyasını defter olarak açmayın.
-2. Sol dosya paneline [Fluo-N2DH-GOWT1 eğitim ZIP’ini](https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip) olduğu gibi yükleyin. Bilgisayarınızda mevcut arşivi kullanabilirsiniz. Eğitim arşivinin SHA-256 özeti `1a7bd9a7d1d10c4122c7782427b437246fb69cc3322a975485c04e206f64fc2c`. Yarışma test arşivini kullanmayın.
-3. İlk kod hücresinde `ASAMA = "hazirlik"` bırakın. Varsa özel gözlem formunun oluşturduğu `gozlem.csv` dosyasını da yükleyin. Yoksa defter iki etiketli geliştirme örneğini ve sırayla on gizli doğrulama karesini gösterir. Seçimlerinizi **sayısal sonuçlara bakmadan** kendiniz yapın. HTML ve defter aynı sırayı kullanır. Bir kez cevaplayın.
-4. **Çalışma zamanı → Tümünü çalıştır** ile başlatın. Beklenen toplamlar 98 geliştirme, 32 doğrulama, 34 test ve 20 tampon karesidir. `Hazirlik.zip` dosyasını saklayın. Tarayıcı indirmeyi engellerse Colab dosyalar panelinden indirin. Oturum kapanınca dökümler silinebilir.
+### Deneyleri Google Colab’da yeniden üretme
 
-### Çalışma ortamı
+Tam bağımlılık listesi [requirements.txt](requirements.txt) dosyasındadır. Yerel analiz ortamında `python -m pip install -r requirements.txt` kullanabilirsiniz. Colab’da hazır CUDA ve PyTorch eşleşmesini koruyun. Aynı ortamda iki OpenCV dağıtımı kurmayın.
 
-Google Colab’da önce kurulu paketleri kullanın. GPU hızlandırıcı yalnız eğitimde gereklidir. NumPy, Pandas, SciPy, scikit-image, OpenCV, Pillow, Matplotlib ve Torch içe aktarılmalıdır. Eksik paket varsa yeni hücrede yalnız eksik paketi örneğin `%pip install "scikit-image>=0.24,<0.27"` ile kurun ve gerekirse oturumu yeniden başlatın. Aynı ortamda iki OpenCV dağıtımı kurmayın. Önerilen GPU Tesla T4. Gerçek donanım ve sürümler eğitim ve deney ayarlarına işlenir.
+Analiz oturumunda Python 3.13.18, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, scikit-image 0.25.2, OpenCV 5.1.0, Pillow 13.0.0 ve Matplotlib 3.10.0 kaydedildi. U-Net eğitimi Tesla T4 ve PyTorch 2.14.1+cu130 ile yapıldı. Yerel kurulum için önerilen sürümler ve deneyde kaydedilen sürümler farklı olabilir.
 
-Yerel analiz için Python 3.12 sanal ortamı açın. `python -m pip install -r requirements.txt` ardından `python -m pip install jupyterlab` ve `jupyter lab` kullanın. Aktarılan dosyaları defterle aynı klasöre koyun. U-Net eğitimini ders duyurusu gereği öğrencinin Google Colab oturumunda yürütün.
+1. [Google Colab](https://colab.research.google.com/) içinde iki defteri ayrı ayrı açın. Her yeni oturumda eğitim arşivini `Fluo-N2DH-GOWT1.zip` adıyla yükleyin. Her aşamada ilk hücredeki ayarları yaptıktan sonra tüm hücreleri sırayla çalıştırın.
+2. **Hazırlık.** `main.ipynb` içinde `ASAMA = "hazirlik"` seçin. Yeni bir görsel değerlendirme için sayısal sonuçları incelemeden önce gizli sıradaki kareleri inceleyin ve kendi seçimlerinizi kaydedin. `Hazirlik.zip` dosyasını indirin.
+3. **Eğitim.** GPU oturumunda `UNet_Starter.ipynb` içindeki `SON_BES = '27004'` ayarını koruyun. Önce `PILOT = True` çalıştırın. Ardından `PILOT = False` yapıp oturumu yeniden başlatın. Nihai modeli sıfırdan eğitin ve `UNet_final_29030.zip` dosyasını indirin.
+4. **Tahmin.** Ana deftere `Hazirlik.zip` ve `UNet_final_29030.zip` yükleyin. `ASAMA = "tahmin"` ile `Kilit.zip` oluşturun. Ayarları, çıktısız kodu ve arşivdeki `commit_1/` içeriğini test ölçümlerinden önce kaydedin.
+5. **Ölçüm.** `Kilit.zip` ile `ASAMA = "olcum"` çalıştırın. `COMMIT_1` alanına kendi tahmin kaydınızın tam kimliğini yazın. `Sonuc.zip` içindeki `commit_2/` dosyalarını ikinci kayıtta saklayın.
+6. **Rapor.** `Sonuc.zip` ile `ASAMA = "rapor"` kullanın. `COMMIT_1`, `COMMIT_2`, `GITHUB` ve beş adet en fazla 300 karakterlik `YORUMLAR` alanını doldurun. Defterdeki yorumlar ve rastgele seçim açıklamaları burada bildirilen çalışmaya özgüdür. Yeni bir denemede rapor metnini gerçek uygulamanıza göre güncelleyin. `Ozel_Teslim.zip` dosyasını özel olarak saklayın.
 
-### U-Net • Pilot ve nihai
+Her aşamanın ZIP çıktısını oturum kapanmadan indirin. Aynı aşamayı tekrarlamak için temiz çalışma dizini kullanın. Ana defterin oluşturduğu PDF, özel teslimdeki sayfa düzeninden farklıdır.
 
-1. Hazırlık dosyasını sakladıktan sonra `UNet_Starter.ipynb` defterini Colab’da açın. GPU seçin. İlk kod hücresinde `SON_BES = '27004'`, `PILOT = True`. Seed 29030. İlk denemede 6 geliştirme karesi ve 96 yama, 4 doğrulama karesi ve 64 yama beklenir. En çok 12 epoch çalışır. Dört maske üretilir. İndirme sorununda veri ZIP’ini sol panele yükleyin.
-2. Eğitim eğrilerini, iki sekansın örneklerini ve dört maskeyi kontrol edin. Pilot arşivini özel olarak saklayın.
-3. Aynı defterde yalnız `PILOT = False` yapın. Çalışma zamanını yeniden başlatın, veri arşivinin erişilebilirliğini kontrol edin ve bütün hücreleri baştan çalıştırın. Pilot ağırlıklarını yüklemeyin. Tek model, 98 geliştirme karesi (1.568 yama), 32 doğrulama karesi (512 yama), en çok 30 epoch, sabır 5. En iyi ortalama doğrulama ST Dice ağırlıkları seçilir.
-4. `UNet_final_29030.zip` dosyasını mutlaka indirin. İçinde 164 maske, model, öğrenme günlüğü, doğrulama tablosu, yapılandırma, bölünme ve çıkarım süreleri olmalıdır. Bu arşiv özeldir. Hücre çıktıları GitHub’a gitmemelidir.
+## 7. Deney kayıtları ve veri paylaşımı
 
-### Ana defter • Tahmin, ölçüm ve rapor
-
-Her aşama için ilk hücrede modu ayarlayın ve en baştan tüm hücreleri çalıştırın. **Her satırda veri ZIP’i de gereklidir.** Aynı aşamayı yeniden çalıştırırken temiz dizin kullanın ve daha önceki ZIP’leri koruyun. Oturum değişiminde önceki ZIP’leri tam adlarıyla yeniden yükleyin. Dosyaları açmak veya başka bir klasöre taşımak gerekmez.
-
-| ASAMA | Veri ZIP’i dışındaki girdiler | Beklenen yerel çıktı |
-|---|---|---|
-| hazirlik | İsteğe bağlı gozlem.csv | Hazirlik.zip |
-| tahmin | Hazirlik.zip ve UNet_final_29030.zip | Kilit.zip |
-| olcum | Kilit.zip ve ilk Git kimliği | Sonuc.zip ve arşiv içinde On_Inceleme.pdf |
-| rapor | Sonuc.zip, iki Git kimliği, depo URL’si ve beş yorum | Ozel_Teslim.zip ve arşiv içinde Rapor.pdf |
-
-Aşağıdaki iki kayıt adımı deneyi yeni bir depoda tekrarlamak içindir. Bu aşamalar arşivlerin özgün dosya düzenini kullanır. Yukarıdaki klasör düzeni iki kayıt tamamlandıktan sonra uygulanır.
-
-**Birinci Git kaydı.** `Kilit.zip` içindeki yalnız `commit_1/` klasörünün içeriğini depo köküne kopyalayın. Bu paketin orijinal, çıktısız iki defterini, README’yi, requirements.txt dosyasını, denetim kodunu ve .gitignore dosyasını aynı kayda ekleyin. Deneyde kod değiştiyse kullanılan güncel kaynakları çıktılarını temizleyerek ekleyin. `predictions.csv`, `config.json`, `split.csv` ve eğitim kaydının bulunduğunu doğrulayın. Henüz test metrikleri bulunmamalıdır. Örnek mesaj “Kaynak kodu, ayarları ve test tahminlerini sabitle”. Gerçek Git kimliğini kopyalayın. İlk ZIP’i değiştirmeyin.
-
-**İkinci Git kaydı.** `ASAMA = "olcum"` ve `COMMIT_1` alanını doldurun. Yeni ölçüm aşaması kilitli dosyaların özetlerini denetler. `Sonuc.zip` içinden yalnız `commit_2/` içeriğini depo köküne ekleyin. `metrics.csv`, `segmentation.csv` ve kontrol dosyalarını doğrulayın. Örnek mesaj “Sabit tahminlerin test ölçümlerini ve kontrol sonuçlarını ekle”. İkinci Git kimliğini alın. Kimliklerin depoya ait olduğu ayrıca elle doğrulanmalıdır. Kod yalnız biçimi ve dosya bütünlüğünü denetler.
-
-**Rapor.** Ön inceleme PDF’sini okuyun. `ASAMA = "rapor"` seçin. `COMMIT_1`, `COMMIT_2`, `GITHUB` ve `YORUMLAR` alanlarını doldurun. Beş soruya kendi örneklerinizi kullanarak en çok 300’er karakter yazın. Gerekirse tartışmayı ekiyle genişletin. Çıktı PDF’sinin şekillerini, sayfa taşmalarını, kaynaklarını ve CSV uyumunu kontrol edin. Özel arşivde `unet/best_model.pth` bulunur. Öğretim elemanına raporu, kaynakları, model dosyasını veya erişim bağlantısını ve tabloları ders duyurusuna göre sunun. Ön inceleme PDF’si teslim raporu değildir.
-
-**Gizlilik.** Veri ZIP’ini, formu, görüntüleri, örnek grafiklerini, maskeleri, raporu, özel arşivleri ve çalıştırılmış defter çıktılarını herkese açık depoya eklemeyin. `git add .` kullanmak yerine dosyaları ayrı seçin. Öğrenci numarası ve yorumlar yalnız özel raporda yer almalıdır. Depo için verilen kod defterlerinin içinde tam öğrenci numarası bulunmaması için rapor modunda numara ayrıca alınır.
-
-## Bilimsel tasarım
-
-- Yöntem A vize teslimindeki 234 hücreli defterin Pipeline A kodunu izler. Yüzdelik 1–99, Gauss 5×5, T=50, bir kare 5×5 kapama, 8 komşuluk ve en az 20 piksel. Yöntem B hocanın v2 U-Net kodudur. Girdi yolu, cihaz ve süre kaydı uyarlandı. Mimari, eğitim döngüsü, kayıp ve seçim koşulu korundu.
-- İki yöntemde de doğrulama MAE üzerinde temel ayırma ile h=4 watershed karşılaştırılır. Eşitlikte temel ayar seçilir. Yöntem içinde sekansa göre ayar değiştirilmez. Sınırdaki nesneler korunur. Tahmin süresi disk erişimini dışarıda tutar. Oturum ve cihaz farkı hız yorumuna eklenmelidir.
-- ST eğitim hedefi ve tam kare piksel karşılaştırması içindir. TRA pozitif kimlikleri sayım içindir. GT yalnız tanımlı nesnelerde kullanılır. Tüm pikselleri açıklanmış kabul etmiyoruz. İki yöntemin ortak GT nesneleri IoU ≥ 0,50 ile bire bir eşleşir. B1 için sınıf ve grup başına en az iki GT karesi ölçütü bu uygulamanın ön kararıdır. 02’de testte tek GT karesi bulunduğu için B1 yeterli kabul edilmez. B2, B3 ve B4 ayrıdır.
-- D01–D11 ve D15 çekirdek, D12–D14 ve D16 kare düzeyindedir. Eksikler, ölçek, sıralama ve sınıf merkezleri geliştirmeden hesaplanır. D12 doğrulama kararına dayanır. D16 yeni model kurmadan D15 uzaklıklarını ve oylarını birleştirir. `pred=-1` karar yok anlamındadır. Her iki yöntemde 16’şar deney, iki değerlendirme grubu ve 64 ana metrik satırı beklenir.
-- `envanter/` gerçek arşivden üretilmiş başlangıç kayıtlarıdır. `inventory.csv` yoğunluk aralığı ve yolları, `split.csv` ortak bölünmeyi, `tracks.csv` sekans içi iz kesişimlerini, `midterm_overlap.csv` vizeyle örtüşmeyi verir. CSV’lerde sekans kodlarını metin olarak okuyun. Zaman blokları bağımsız hücre örnekleri garanti etmez.
-
-## Kaynak ve kullanım beyanı
-
-Üsküdar Üniversitesi Görüntü İşleme final yönergesi v5, öğretim elemanının UNet_Starter_v2 defteri, Yasin Öztürk’ün ara sınav teslimi ve Cell Tracking Challenge eğitim verisi kullanılmıştır. Kod ve rapor hazırlığında ChatGPT desteği alınmıştır. Çalışmayı sunan kişi kendi ölçümlerini, yorumlarını ve dersin akademik kullanım koşullarını doğrulamalıdır.
-
-## Otomatik denetim
-
-Proje kökünde `python denetle.py` çıktısız defter yapısını, Python sözdizimini ve başlangıç envanterini denetler. İlk sürümde, ilk kayıt öncesi `python denetle.py tahmin` ile tahmin anahtarlarını ve D16 oylarını kontrol edin. İkinci kayıtta ve güncel sürümde `python denetle.py olcum` ile 64 ölçüm satırını, doğruluk ve dengeli doğruluk hesaplarını yeniden kontrol edin. Komutlar defterleri çalıştırmaz.
-
-## Dosya sözlüğü
-
-| Dosya | İçerik |
+| Kayıt | İçerik |
 |---|---|
-| inventory.csv, split.csv, tracks.csv, midterm_overlap.csv | Kaynak kareler, ortak bloklar, iz ve vize kesişimleri |
-| config.json, training.csv, post_validation.csv | Sabitler, donanım, zaman, seçilen epoch ve ayırma kararı |
-| segmentation.csv, segmentation_summary.csv | ST ile piksel, TRA ile nesne sayısı, ms/kare ve eşleşmeyen nesneler |
-| cells.csv, frames.csv | Kare içi nesne anahtarı, konum, 24 özellik, D15 dokusu ve 72 kare ölçüsü |
-| selection.csv, d12_choice.csv | Geçerli örnekler, Fisher, Cohen d, sıralama, medyanlar, z ölçeği ve merkezler |
-| predictions.csv, metrics.csv | Tahminler, D15 uzaklıkları, D16 oyları, doğrulama ve test ölçümleri |
-| controls.csv, visual.csv, boundary.csv, glcm.csv | Ön işleme ve gözlem kontrolleri, ortak GT nesneleri ve doku taraması |
+| [9632a3c](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commit/9632a3c2d32fccf8ff5a915937ea29304942d37d) | Kaynak kod, deney ayarları ve test tahminleri |
+| [5463fa9](https://github.com/yasin-ozturk1234/cell-nuclei-segmentation-and-classification/commit/5463fa92d17fb4ec01fac3ea641c2b81a23e8cf0) | Test metrikleri ve kontrol sonuçları |
 
-Tanımsız ölçüler NA olarak saklanır. Zaman ve konum alanları yalnız denetim ve eşleştirme içindir. Çekirdekler için aynı sekans ve karede obj pozitif nesne kimliğidir. Kare kararlarında obj sıfırdır.
+Dosyalar daha sonra konuya göre klasörlere ayrıldı. Deney kayıtlarındaki tahminler ve ölçümler korundu. Başlangıç envanteri ile deney envanteri, bölünme denetimi için ayrı saklanır.
+
+Ham görüntüler, maskeler, gömülü defter çıktıları, eğitim ağırlıkları ve özel rapor bu depoda paylaşılmaz. Görüntüleri [Cell Tracking Challenge](https://celltrackingchallenge.net/2d-datasets/) üzerinden temin edebilirsiniz.
+
+## 8. Kaynaklar ve yapay zekâ kullanımı
+
+Çalışmada ders kapsamında sağlanan U-Net başlangıç kodu, final yönergesi ve vize projesi kullanıldı. U-Net mimarisi için Ronneberger, Fischer ve Brox (2015), doku analizi için Haralick, Shanmugam ve Dinstein (1973) temel alındı.
+
+Kod geliştirme, hata ayıklama, sonuçların yorumlanması ve rapor düzenlemesinde ChatGPT desteği alındı. Model eğitimi Google Colab üzerinde gerçekleştirildi. Deney kayıtları, içerik ve bilimsel değerlendirmelerden çalışmanın yazarı sorumludur.
